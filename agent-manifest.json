@@ -1,0 +1,88 @@
+{
+  "brand": "RecallDesk Assistant",
+  "networks": [
+    {
+      "name": "recall_desk",
+      "front_man": "recall_desk_assistant",
+      "hocon": "./recall_desk.network.json",
+      "description": "Search federal recalls, check a vehicle VIN and compile household records into a safety remedy packet.",
+      "tags": [
+        "agentified-website",
+        "consumer-safety",
+        "open-data",
+        "social-good"
+      ],
+      "sample_queries": [
+        "Check active FDA food recalls for listeria or salmonella and summarize the Class I hazards.",
+        "Search CPSC recalls for baby strollers and explain the reported hazards and remedies.",
+        "Decode VIN 4T1BF1FK5EU123456 and check if any NHTSA vehicle recalls apply.",
+        "Add 'Organic Spinach Lot 2026-A' to my household safety watchlist, then issue a retail refund safety packet for Juhan Lee.",
+        "Find other open agentic websites that can help explain legal letters or check site safety.",
+        "Can you file an official FDA MedWatch report or process a cash refund directly for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://agent-atlas-phi.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Contacts only approved peer directory Agent Atlas after visitor consent, plus live read-only FDA/CPSC/NHTSA public safety APIs and page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "recall_desk",
+    "front_man": "recall_desk_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0F6E6E"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "recall_desk",
+        "front_man": "recall_desk_assistant",
+        "aliases": [
+          "recall_desk",
+          "recall_desk_assistant"
+        ],
+        "url": "recall_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "search_fda_recalls",
+      "search_cpsc_recalls",
+      "decode_vehicle_vin",
+      "add_watchlist_item",
+      "remove_watchlist_item",
+      "issue_safety_packet"
+    ]
+  }
+}

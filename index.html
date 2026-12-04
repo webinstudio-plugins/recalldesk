@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RecallDesk — Federal product recall &amp; consumer safety desk</title>
+<meta name="description" content="Search live FDA and CPSC notices, check NHTSA vehicle recalls, and prepare a private household safety dossier.">
+<link rel="canonical" href="https://webinstudio-plugins.github.io/recalldesk/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./desk-ui.js"></script><script type="module" src="./embed/recall-badge.js"></script>
+</head>
+<body>
+<a class="skip" href="#search">Skip to recall search</a>
+<header class="top"><div class="wrap nav">
+<a class="brand" href="#main"><img src="./favicon.svg" width="29" height="32" alt="">RecallDesk</a>
+<nav aria-label="Primary"><a href="#search">Search<span class="wide-label"> Recalls</span></a><a href="#vin-check" data-vin>VIN Check</a><a href="#watchlist">Watchlist</a><a href="#interop">Peer Bridge<span class="wide-label"> &amp; Embed</span></a><a href="#assistant"><span class="wide-label">AI </span>Assistant</a></nav>
+<div class="sources" aria-label="Agency connection status"><span data-status="FDA" title="FDA — awaiting lookup">FDA</span><span data-status="CPSC" title="CPSC — awaiting lookup">CPSC</span><span data-status="NHTSA" title="NHTSA — awaiting lookup">NHTSA</span></div></div></header>
+<main class="wrap" id="main">
+<section class="mast"><div><div class="mast-label"><span class="rule"></span>Consumer safety desk</div>
+<h1>Federal recall verification<br><em>for people and open web agents.</em></h1>
+<p>Search FDA, CPSC and NHTSA records directly from your browser.</p></div>
+<img class="plate" src="registry.svg" alt="" width="384" height="204"></section>
+<section class="searchpanel" id="search" aria-label="Search federal recall records">
+<div class="tabs" aria-label="Search source" role="group"><button type="button" data-agency="fda-food" aria-pressed="true">FDA Food</button><button type="button" data-agency="fda-drug" aria-pressed="false">FDA Drugs</button><button type="button" data-agency="fda-device" aria-pressed="false">FDA Devices</button><button type="button" data-agency="cpsc" aria-pressed="false">CPSC Products</button><button type="button" id="vin-check" data-agency="nhtsa" aria-pressed="false">NHTSA VIN</button></div>
+<form id="search-form"><div class="query-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.4"/><path d="m16 16 5 5"/></svg><input id="query" aria-label="Recall search term" maxlength="300" placeholder="Search by product, firm or hazard" autocomplete="off"></div><button class="primary" id="search-button">Search recalls <span aria-hidden="true">↗</span></button></form>
+<div class="presets"><span>Try a search</span><button data-preset="fda-food">salmonella</button><button data-preset="fda-drug">ibuprofen</button><button data-preset="cpsc">stroller</button><button data-preset="cpsc">lithium battery</button><button data-preset="nhtsa">4T1BF1FK5EU123456</button></div>
+</section>
+<p class="notice"><svg aria-hidden="true" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7"/><path d="M9 8v5m0-9v2"/></svg>For reference only. Confirm product, lot or VIN details with the issuing agency. For medical advice, contact a clinician.</p>
+<div class="workbench"><section id="ledger" aria-labelledby="ledger-title">
+<div class="sectionhead"><h2 id="ledger-title">Live recall ledger</h2><span id="result-count" class="mono"></span></div>
+<div class="ledgerline"><span id="ledger-scope">FDA / FOOD</span><span id="ledger-status" role="status">Fetching records…</span></div>
+<div id="results" aria-busy="true"></div></section>
+<aside><section id="watchlist"><div class="sectionhead"><h2>Household watchlist</h2><span class="version mono" id="version">v0</span></div>
+<p class="micro" id="privacy-note">Saved in this browser. Example items can be cleared.</p>
+<div id="watch-items"></div><div class="controls"><button class="outline" id="add-toggle" aria-expanded="false" aria-controls="watch-form">+ Add item</button><button class="link-button" id="check-all">Check all</button><button class="subtle" id="clear">Clear list</button></div>
+<form id="watch-form" class="stack" hidden><label>Item name<input name="label" required maxlength="120"></label><label>Agency<select name="agency"></select></label><label>Product term or VIN<input name="identifier" required maxlength="300"></label><label>Notes (optional)<input name="notes" maxlength="500"></label><button class="primary">Save item</button></form>
+<p class="feedback" role="status" id="watch-feedback"></p></section>
+<section id="issuer"><div class="sectionhead"><h2>Safety remedy packet</h2></div>
+<p class="micro">Compile selected agency records and your watchlist into a dossier with a SHA-256 integrity checksum.</p>
+<form id="packet-form" class="stack"><label>Holder name<input name="holderName" maxlength="100" placeholder="Full name" required></label><label>Purpose<select name="purpose"></select></label><p id="selected-count" class="micro"></p><button class="primary">Review &amp; issue packet <span aria-hidden="true">→</span></button></form><p class="feedback" id="packet-feedback" role="status"></p></section>
+<section id="issued"><div class="sectionhead"><h2>Issued safety packets</h2></div><div id="packets"></div></section></aside></div>
+<section class="below" id="interop"><div><h2>Peer bridge &amp; embed</h2><p>Peer sites can search FDA and CPSC notices and decode a VIN. Household items and issued packets stay outside the public bridge.</p></div>
+<div class="artifacts"><a href="./agent-manifest.json">Agent manifest ↗</a><a href="./recall_desk.network.json">Network JSON ↗</a><a href="./recall_desk.hocon">HOCON source ↗</a><a href="./bridge/action-bridge.html">Action bridge ↗</a><a href="./embed/recall-badge.js">Badge module ↗</a></div>
+<div class="embed"><div><h3>Community recall badge</h3><p>Copy the module and element into your page.</p><code>&lt;recall-badge query="stroller" agency="cpsc"&gt;&lt;/recall-badge&gt;</code><button class="link-button" id="copy-embed">Copy embed code</button></div><recall-badge query="stroller" agency="cpsc"></recall-badge></div></section>
+<section class="below" id="assistant"><h2>RecallDesk assistant</h2><p>Ask about a notice, compare hazards or prepare a packet. Messages and requested desk data go to your chosen AI provider. You review each packet before issuance.</p>
+<p id="assistant-status" role="status">Connecting the assistant…</p><div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div></section>
+</main><footer><div class="wrap"><span>RecallDesk</span><span>Independent public-data desk</span><a href="#main">Back to top ↑</a></div></footer></body></html>
+

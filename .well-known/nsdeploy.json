@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "recall_desk",
+      "front_man": "recall_desk_assistant",
+      "aliases": [
+        "recall_desk",
+        "recall_desk_assistant"
+      ],
+      "url": "recall_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

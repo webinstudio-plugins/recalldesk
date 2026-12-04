@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 204" fill="none">
+<defs>
+  <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#111318" opacity=".19"/></pattern>
+  <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0v4" stroke="#657570" stroke-width=".85"/></pattern>
+</defs>
+<rect x="3" y="6" width="377" height="194" fill="url(#dots)"/>
+<g stroke="#0F6E6E" stroke-width="1.2"><path d="M3 20V6h14m350 0h13v14M3 186v14h14m350 0h13v-14"/></g>
+<g stroke="#384440" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7">
+<!-- Folded carton -->
+<path d="m83 58 42-13 24 15v99l-43 14-23-17Z" fill="#f7f6f2"/>
+<path d="m83 58 11-26 41-12-10 25Zm11-26-1-9 41-12 1 9" fill="#fff"/>
+<path d="m125 45 10-25 14 40-24-15Zm-42 13 23 17 43-15m-43 15v98" />
+<path d="m83 58 23 17v98l-23-17Z" fill="url(#hatch)"/>
+<path d="m113 84 28-9v35l-28 9z" fill="#e2eae4"/>
+<path d="m118 100 15-5m-15 10 18-6m-23 30 26-8m-26 14 21-7"/>
+<!-- Medicine bottle -->
+<path d="m35 109 6-8v-9h28v9l6 7q4 4 4 10v45q-1 6-7 7-16 3-34 0-6-2-6-7v-45q0-6 3-9Z" fill="#f7f6f2"/>
+<rect x="38" y="82" width="34" height="13" rx="2" fill="url(#hatch)"/><path d="M32 124q21 5 47 0v28q-23 4-47-1Z" fill="white"/>
+<path d="M47 137h16m-8-8v16" stroke="#0F6E6E" stroke-width="3"/>
+<!-- Side elevation of a passenger vehicle -->
+<path d="m152 132 13-3 24-23q7-7 18-8l49-2q13 0 26 9l29 19 28 7q11 3 13 13l1 11-6 5-15 1c-1-22-35-23-36 0l-93 1c-1-23-34-23-36-1l-18-2-4-6 2-15Z" fill="#f7f6f2"/>
+<path d="m173 129 23-23q5-5 15-6l40-1q11 0 22 7l23 17Z" fill="#dce7e1"/>
+<path d="m213 101-8 26m45-28 7 25m-86 10 132-6m-99 4-1 19m53-23 3 24m-46-16h8m41-2h8m21-15 7 5-1 4-10-1z"/>
+<path d="m153 136 12-2-4 6-13 1m184-6 14 4 2 4-13-2m-131 15 86-1"/>
+<g fill="url(#hatch)"><circle cx="185.4" cy="159" r="15"/><circle cx="314.5" cy="157.8" r="15"/></g>
+<g fill="#f7f6f2"><circle cx="185.4" cy="159" r="8"/><circle cx="314.5" cy="157.8" r="8"/></g>
+</g>
+<g stroke="#87928c" stroke-width=".8"><path d="M22 179h339M32 176v6m47-6v6m27-6v6m79-6v6m130-6v6m37-6v6"/></g>
+</svg>

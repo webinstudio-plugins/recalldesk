@@ -1,0 +1,6 @@
+node_modules/
+.qa/
+_astra_prompt.txt
+*.secret.txt
+.env
+.DS_Store

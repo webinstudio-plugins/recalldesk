@@ -4,6 +4,9 @@
 
 > **Built for:** Cognizant Open Agentic Web Challenge  
 > **Live Open Agentic Website:** https://webinstudio-plugins.github.io/recalldesk/  
+> **Demo Video (1:00 Live Walkthrough):** https://youtu.be/8hNii4OlUqg  
+> **Devpost Submission:** https://devpost.com/software/recalldesk-k394ve  
+> **Official Cognizant Registry PR:** https://github.com/cognizant-ai-labs/agentic-web/pull/147  
 > **Agent Manifest:** https://webinstudio-plugins.github.io/recalldesk/agent-manifest.json  
 > **Resolved Agent Network JSON:** https://webinstudio-plugins.github.io/recalldesk/recall_desk.network.json  
 > **License:** MIT
